@@ -16,16 +16,14 @@ class FirestoreService {
     final mediaTypes = ["Video", "Video", "Image", "Image", "Video", "Audio", "Image"];
     final random = Random();
 
-    // Toggle live mode every 15 seconds to demonstrate the robust fallback UI
-    Timer.periodic(const Duration(seconds: 15), (timer) {
-      isLiveMode = !isLiveMode;
-      _modeController.add(isLiveMode);
-    });
+    _timer?.cancel();
+    isLiveMode = false;
+    _modeController.add(false);
 
     _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
       final idx = random.nextInt(platforms.length);
-      // Simulate real API hits when in Live Mode
-      final isReal = isLiveMode ? random.nextBool() : false; 
+      // All alerts in this legacy prototype are synthetic.
+      const isReal = false; 
       
       final alert = {
         "platform": platforms[idx],

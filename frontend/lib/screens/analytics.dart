@@ -128,11 +128,11 @@ class AnalyticsScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        _buildMetricCard(context, 'Attribution Accuracy', '94.5%', Colors.blue),
+        _buildMetricCard(context, 'Attribution Accuracy', '94.5% (demo)', Colors.blue),
         const SizedBox(height: 16),
-        _buildMetricCard(context, 'Detection Latency', '1.2s', Colors.green),
+        _buildMetricCard(context, 'Detection Latency', '1.2s (demo)', Colors.green),
         const SizedBox(height: 16),
-        _buildMetricCard(context, 'Watermark Survival Rate', '99.1%', Colors.purple),
+        _buildMetricCard(context, 'Watermark Survival Rate', '99.1% (demo)', Colors.purple),
       ],
     );
   }
