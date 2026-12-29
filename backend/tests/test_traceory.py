@@ -194,5 +194,25 @@ class TraceoryTests(unittest.TestCase):
             self.assertEqual(detailed['status'],'succeeded')
             self.assertEqual(detailed['mode'],'live')
             self.assertEqual(detailed['result']['matches'][0]['id'],stream['copy_id'])
+    def test_short_audio_preserves_full_video(self):
+        source=self.root/'short-audio.mp4'
+        run(['ffmpeg','-v','error','-y','-i',str(self.source),'-f','lavfi','-i','sine=frequency=440:duration=1','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac',str(source)])
+        with TestClient(app) as client:
+            account(client,'short-audio-user')
+            response=submit(client,'embed',source.read_bytes(),name='short-audio.mp4')
+            self.assertEqual(response.status_code,202,response.text)
+            job=wait(client,response.json()['id'])
+            self.assertEqual(job['status'],'succeeded',job)
+            self.assertGreaterEqual(job['result']['metrics']['frames_processed'],90)
+            copy_id=job['result']['copy_id']
+            protected=client.get(f'/api/copies/{copy_id}/video')
+            self.assertEqual(protected.status_code,200)
+            disk=self.root/'short-audio-marked.mp4'; disk.write_bytes(protected.content)
+            duration=float(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0',str(disk)]))
+            self.assertGreater(duration,3.9)
+            self.assertLess(duration,4.1)
+            result=wait(client,submit(client,'verify',protected.content,name='marked.mp4').json()['id'])
+            self.assertEqual(result['status'],'succeeded',result)
+            self.assertEqual(result['result']['matches'][0]['id'],copy_id,result)
 
 if __name__=='__main__': unittest.main()

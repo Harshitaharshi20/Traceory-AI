@@ -149,7 +149,7 @@ def embed(source,dest,identifier,key,progress=lambda p:None):
              '-s',f'{WIDTH}x{HEIGHT}','-r',str(FPS),'-i','pipe:0',
              '-threads','1','-protocol_whitelist','file,pipe','-format_whitelist',FORMATS,'-i',str(source),
              '-map','0:v:0','-map','1:a:0?','-c:v','libx264','-threads','2','-preset','fast','-crf','17',
-             '-c:a','aac','-shortest','-movflags','+faststart',str(dest)]
+             '-c:a','aac',*(['-af','apad'] if info['audio'] else []),'-shortest','-movflags','+faststart',str(dest)]
     dec=enc=timer=None
     count=0; squared=0.0; deadline=False
     def expire():
