@@ -1,20 +1,16 @@
-name: Deploy to GitHub Pages
-
+# The original Pages artifact was a simulated Flutter dashboard.
+# Real verification requires a running backend, so this workflow now
+# builds only the explicitly labeled legacy prototype on manual request.
+name: Deploy legacy Flutter demo to GitHub Pages
 on:
-  push:
-    branches: ["main"]
-
-# Permissions required for modern GitHub Pages deployment
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
-
-# Allow only one concurrent deployment
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: false
-
 jobs:
   deploy:
     environment:
@@ -22,19 +18,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
-          # We use the pre-built folder that is already pushed to your repo
-          # This skips the slow and error-prone "flutter build" step on the server!
-          path: 'frontend/build/web'
-
-      - name: Deploy to GitHub Pages
+          channel: stable
+      - name: Build legacy demo
+        working-directory: frontend
+        run: |
+          flutter pub get
+          flutter build web --release --base-href /Traceory-AI/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/build/web
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4

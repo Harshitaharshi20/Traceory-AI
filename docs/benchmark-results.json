@@ -1,0 +1,74 @@
+{
+  "scope": "three synthetic clips; not a validated accuracy or imperceptibility study",
+  "results": [
+    {
+      "source": "motion",
+      "duration_seconds": 3,
+      "embedding_seconds": 1.273,
+      "processing_fps": 56.55,
+      "luma_psnr_db_before_encoding": 47.88,
+      "decoded_output_psnr_db": 47.28,
+      "direct_sampled": 12,
+      "direct_matching": 11,
+      "plain_matches": 0,
+      "compression": {
+        "h264_crf_23": {
+          "frames_sampled": 12,
+          "matching_frames": 5,
+          "authenticated_aggregate": false
+        },
+        "h264_crf_28": {
+          "frames_sampled": 12,
+          "matching_frames": 0,
+          "authenticated_aggregate": true
+        }
+      }
+    },
+    {
+      "source": "color_bars",
+      "duration_seconds": 3,
+      "embedding_seconds": 0.926,
+      "processing_fps": 77.75,
+      "luma_psnr_db_before_encoding": 48.53,
+      "decoded_output_psnr_db": 50.46,
+      "direct_sampled": 12,
+      "direct_matching": 12,
+      "plain_matches": 0,
+      "compression": {
+        "h264_crf_23": {
+          "frames_sampled": 12,
+          "matching_frames": 10,
+          "authenticated_aggregate": false
+        },
+        "h264_crf_28": {
+          "frames_sampled": 12,
+          "matching_frames": 2,
+          "authenticated_aggregate": false
+        }
+      }
+    },
+    {
+      "source": "complex_motion",
+      "duration_seconds": 3,
+      "embedding_seconds": 1.546,
+      "processing_fps": 46.59,
+      "luma_psnr_db_before_encoding": 47.77,
+      "decoded_output_psnr_db": 31.21,
+      "direct_sampled": 12,
+      "direct_matching": 12,
+      "plain_matches": 0,
+      "compression": {
+        "h264_crf_23": {
+          "frames_sampled": 12,
+          "matching_frames": 6,
+          "authenticated_aggregate": false
+        },
+        "h264_crf_28": {
+          "frames_sampled": 12,
+          "matching_frames": 2,
+          "authenticated_aggregate": false
+        }
+      }
+    }
+  ]
+}

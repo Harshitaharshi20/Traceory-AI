@@ -31,7 +31,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         if (!isLive) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('⚠️ Using fallback data (API unavailable)'),
+              content: Text('Legacy prototype: simulated data only'),
               backgroundColor: Colors.orange,
               duration: Duration(seconds: 3),
             ),
@@ -39,7 +39,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('✅ Connected to live APIs!'),
+              content: Text('Legacy prototype: simulated data only'),
               backgroundColor: Colors.green,
               duration: Duration(seconds: 3),
             ),
@@ -85,7 +85,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                      color: _isLiveMode ? Colors.green : Colors.orange, size: 16),
                 const SizedBox(width: 8),
                 Text(
-                  _isLiveMode ? '🟢 Live AI Mode (Gemini Connected)' : '🟡 Demo Mode (Simulated AI)',
+                  _isLiveMode ? 'Legacy demo (simulated)' : 'Legacy demo (simulated)',
                   style: TextStyle(
                     color: _isLiveMode ? Colors.green : Colors.orange,
                     fontWeight: FontWeight.bold,
@@ -130,7 +130,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             padding: const EdgeInsets.all(8),
             color: Theme.of(context).colorScheme.surface,
             child: const Text(
-              "“This system uses real AI APIs with fallback simulation to ensure reliability during live demonstrations.”",
+              "Legacy prototype: illustrative alerts and analytics, not live detections. Use the local FastAPI studio for real video verification.",
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey, fontStyle: FontStyle.italic, fontSize: 12),
             ),

@@ -59,7 +59,7 @@ class _StreamsScreenState extends State<StreamsScreen> {
               Text('Live Stream Monitoring', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)),
               ElevatedButton.icon(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Simulated Video Uploaded. AI processing...')));
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Prototype only: use the local studio to upload a video.')));
                 },
                 icon: const Icon(Icons.upload),
                 label: const Text('Upload New Stream'),
@@ -88,7 +88,7 @@ class _StreamsScreenState extends State<StreamsScreen> {
                     Icon(Icons.auto_awesome, color: _isLiveMode ? Colors.green : Colors.orange),
                     const SizedBox(width: 8),
                     Text(
-                      _isLiveMode ? 'AI Source: Gemini Vision' : 'AI Source: Simulated',
+                      _isLiveMode ? 'AI Source: Simulated' : 'AI Source: Simulated',
                       style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                     ),
                   ],
